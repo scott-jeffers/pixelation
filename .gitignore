@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# footage, music and renders stay out of the repository
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.rgb
+*.rgba
+*.npy
+*.npz

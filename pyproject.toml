@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixelation"
+version = "0.1.0"
+description = "Turn pixel-art video into a 3-D pointillist painting that builds itself ahead of the camera"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Scott Jeffers" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pillow>=10", "moderngl>=5.8"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+pixelation = "pixelation.cli:main"
+
+[tool.setuptools]
+packages = ["pixelation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

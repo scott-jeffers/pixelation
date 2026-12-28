@@ -1,0 +1,35 @@
+# Copy this file, change what you like, and pass it with:  --config my-settings.toml
+# Anything you leave out keeps the value shown here.
+
+[input]
+grid = [256, 224]        # the art's native resolution, in game pixels
+crop = []                # [x, y, width, height] of the picture inside the video; empty = whole frame
+max_scroll = 14          # fastest camera move to look for, in game pixels per frame
+
+[paint]
+dot = 1                  # dots per game pixel along each side: 1 = chunky, 2 = fine
+relief = 1.0             # how far the paint stands off the canvas
+color_mix = 1.0          # 0 = exact source colors, 1 = broken up like pointillism
+canvas = [226, 217, 196]
+solid_characters = true  # keep moving characters whole where the scene is still unpainted
+
+[edge]
+direction = "auto"       # auto (follow the camera), right, left, up, down, or none (always complete)
+push = 0.0               # positive moves the unpainted edge outward, negative inward
+slide = true             # slide the picture away from the edge to show more bare canvas
+# keys = [{ time = 0.0, direction = "right" }, { time = 12.0, direction = "up", push = 0.1 }]
+
+[opening]
+style = "center"         # center (build outward), edge (paint across), or none
+seconds = 8.0
+center = [0.5, 0.5]      # where a center opening starts, as a fraction of the picture
+hold = 0.0               # freeze on the frame at this time until the video reaches it
+
+[ending]
+seconds = 3.5            # fill in the last bare canvas over this long; 0 = leave it unpainted
+
+[output]
+size = [1920, 1080]
+crf = 20                 # quality: lower is better and bigger
+preset = "medium"
+samples = 4              # edge smoothing
